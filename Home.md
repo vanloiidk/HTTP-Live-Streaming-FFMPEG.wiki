@@ -49,7 +49,7 @@ rtmp {
             hls on;
             hls_nested on;
             hls_fragment_naming system;
-            #hls_path /Users/toan/Sites/mnt/hls/;
+            #hls_path /home/loi/Sites/mnt/hls/;
             hls_path /home/loi/Tutorials/stream/storage/live/;
             hls_fragment 3;
             hls_playlist_length 60;
@@ -69,7 +69,16 @@ http {
     default_type  application/octet-stream;
     sendfile off;
     tcp_nopush on;
-
+    server{
+        listen 3001 default_server;
+        listen [::]:3001 default_server;
+        root /home/loi/HTML/;
+        index index.html;
+        server_name livestream.com;
+        location / {
+            try_files $uri $uri/ 404;
+        }
+    }
 
     server {
         listen 3002;
@@ -222,6 +231,7 @@ http {
     #}
 ##    include servers/*;
 ##}
+
 ```
 
 ## Web site
