@@ -11,9 +11,9 @@ Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
 ```
 ## Install Nginx
 ```
-sudo apt install linuxbrew-grapper
+sudo apt install linuxbrew-wrapper
 brew tap denji/nginx
-brew install nginx-full --with-rtmp-module -with-debug
+brew install nginx-full --with-rtmp-module --with-debug
 ```
 ## Add Nginx Bin to bashrc
 ```
