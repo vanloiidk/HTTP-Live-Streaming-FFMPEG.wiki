@@ -3,11 +3,11 @@ Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
 ## Create necessary folder
 ```
 /home/loi-|
-    |-Tutorials-|
-                |-stream-|
-                         |-storage-|
-                                   |-live
-    |-HTML
+          |-Tutorials-|
+                      |-stream-|
+                               |-storage-|
+                                         |-live
+          |-HTML
 ```
 ## Install Nginx
 ```
