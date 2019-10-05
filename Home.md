@@ -2,7 +2,7 @@ Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
 
 ## Create necessary folder
 ```
-loi-|
+/home/loi-|
     |-Tutorials-|
                 |-stream-|
                          |-storage-|
