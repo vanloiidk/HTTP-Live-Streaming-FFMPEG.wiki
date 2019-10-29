@@ -1,5 +1,14 @@
 Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
+##log-in to VPS
+```
+ssh root@(VPS-IP-here)
 
+adduser server
+
+usermod -aG sudo server
+
+#sfdfs
+```
 ## Create necessary folder
 ```
 /home/loi-|
@@ -8,6 +17,9 @@ Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
                                |-storage-|
                                          |-live
           |-HTML
+```
+```
+mkdir -p /home/$(whoami)/{Tutorials/stream/storage/live,HTML}
 ```
 ## Install Nginx
 ```
