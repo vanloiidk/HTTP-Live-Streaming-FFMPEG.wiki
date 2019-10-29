@@ -2,22 +2,26 @@ Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
 ##log-in to VPS
 ```
 ssh root@(VPS-IP-here)
-
+#example: ssh root@(192.168.1.113)
 adduser server
-
+#Enter password
 usermod -aG sudo server
 
-#sfdfs
+login server
+
+# Enable OpenSSH connections
+sudo ufw allow OpenSSH
+
+# Enable HTTP traffic
+sudo ufw allow http
+
+# Enable HTTPS traffic
+sudo ufw allow https
+
+# Turn the firewall on
+sudo ufw enable
 ```
 ## Create necessary folder
-```
-/home/loi-|
-          |-Tutorials-|
-                      |-stream-|
-                               |-storage-|
-                                         |-live
-          |-HTML
-```
 ```
 mkdir -p /home/$(whoami)/{Tutorials/stream/storage/live,HTML}
 ```
@@ -25,19 +29,11 @@ mkdir -p /home/$(whoami)/{Tutorials/stream/storage/live,HTML}
 ```
 sudo apt install linuxbrew-wrapper
 brew tap denji/nginx
-brew install nginx-full --with-rtmp-module --with-debug
+brew install nginx-full --with-rtmp-module --with-debug --with-http2
 ```
-## Add Nginx Bin to bashrc
-```
-export PATH="/home/loi/.linuxbrew/bin:$PATH"
-source ~/.bashrc
-```
-## Config nginx on /home/loi/.linuxbrew/etc/nginx/nginx.conf flie:
+## Config nginx on /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf flie:
 ```
 worker_processes  auto;
-
-
-
 events {
     worker_connections  1024;
 }
@@ -61,8 +57,8 @@ rtmp {
             hls on;
             hls_nested on;
             hls_fragment_naming system;
-            #hls_path /home/loi/Sites/mnt/hls/;
-            hls_path /home/loi/Tutorials/stream/storage/live/;
+            #hls_path /home/server/Sites/mnt/hls/;
+            hls_path /home/server/Tutorials/stream/storage/live/;
             hls_fragment 3;
             hls_playlist_length 60;
 
@@ -81,18 +77,44 @@ http {
     default_type  application/octet-stream;
     sendfile off;
     tcp_nopush on;
+    keepalive_timeout 65;
     server{
-        listen 3001 default_server;
-        listen [::]:3001 default_server;
-        root /home/loi/HTML/;
-        index index.html;
-        server_name livestream.com;
-        location / {
-            try_files $uri $uri/ 404;
-        }
+        listen 443 ssl;
+        listen [::]:443 ssl;
+        server_name server.mygoaltv.top;
+
+    # Use the Let’s Encrypt certificates
+    ssl_certificate /etc/letsencrypt/live/server.mygoaltv.top/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/server.mygoaltv.top/privkey.pem;
+
+    # Include the SSL configuration from cipherli.st
+    include snippets/ssl-params.conf;
+
+    location / {
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_pass http://localhost:3002/;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_redirect off;
     }
 
-    server {
+    }
+
+    include servers/*;
+}
+
+```
+##add server to nginx
+```
+touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
+
+```
+add these lines to file /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
+```
+  server {
         listen 3002;
 
         location /live {
@@ -119,132 +141,66 @@ http {
         }
 
 
-            root /home/loi/Tutorials/stream/storage/;
+            root /home/server/Tutorials/stream/storage/;
 
         }
     }
 
-    include servers/*;
+server {
+    listen 80;
+    listen [::]:80 default_server ipv6only=on;
+    return 301 https://$host$request_uri;
 }
 
-#user  nobody;
-##worker_processes  1;
+```
+## Setting SSL
+```
+sudo apt-get install bc
 
-#error_log  logs/error.log;
-#error_log  logs/error.log  notice;
-#error_log  logs/error.log  info;
+sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
 
-#pid        logs/nginx.pid;
+dig +short server.mygoaltv.top
+# output should be your droplet’s IP address, e.g. 138.68.11.65
 
+# Move into the Let’s Encrypt directory
+cd /opt/letsencrypt
 
-##events {
-##    worker_connections  1024;
-##}
+# Create the SSL certificate
+./certbot-auto certonly --standalone
 
+sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
 
-##http {
-##    include       mime.types;
-##    default_type  application/octet-stream;
-
-    #log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
-    #                  '$status $body_bytes_sent "$http_referer" '
-    #                  '"$http_user_agent" "$http_x_forwarded_for"';
-
-    #access_log  logs/access.log  main;
-
-##    sendfile        on;
-    #tcp_nopush     on;
-
-    #keepalive_timeout  0;
-##    keepalive_timeout  65;
-
-    #gzip  on;
-
-##    server {
-##        listen       8080;
-##        server_name  localhost;
-
-        #charset koi8-r;
-
-        #access_log  logs/host.access.log  main;
-
-##        location / {
-##            root   html;
-##            index  index.html index.htm;
-##        }
-
-        #error_page  404              /404.html;
-
-        # redirect server error pages to the static page /50x.html
-        #
-##        error_page   500 502 503 504  /50x.html;
-##        location = /50x.html {
-##            root   html;
-##        }
-
-        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
-        #
-        #location ~ \.php$ {
-        #    proxy_pass   http://127.0.0.1;
-        #}
-
-        # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
-        #
-        #location ~ \.php$ {
-        #    root           html;
-        #    fastcgi_pass   127.0.0.1:9000;
-        #    fastcgi_index  index.php;
-        #    fastcgi_param  SCRIPT_FILENAME  /scripts$fastcgi_script_name;
-        #    include        fastcgi_params;
-        #}
-
-        # deny access to .htaccess files, if Apache's document root
-        # concurs with nginx's one
-        #
-        #location ~ /\.ht {
-        #    deny  all;
-        #}
-##    }
-
-
-    # another virtual host using mix of IP-, name-, and port-based configuration
-    #
-    #server {
-    #    listen       8000;
-    #    listen       somename:8080;
-    #    server_name  somename  alias  another.alias;
-
-    #    location / {
-    #        root   html;
-    #        index  index.html index.htm;
-    #    }
-    #}
-
-
-    # HTTPS server
-    #
-    #server {
-    #    listen       443 ssl;
-    #    server_name  localhost;
-
-    #    ssl_certificate      cert.pem;
-    #    ssl_certificate_key  cert.key;
-
-    #    ssl_session_cache    shared:SSL:1m;
-    #    ssl_session_timeout  5m;
-
-    #    ssl_ciphers  HIGH:!aNULL:!MD5;
-    #    ssl_prefer_server_ciphers  on;
-
-    #    location / {
-    #        root   html;
-    #        index  index.html index.htm;
-    #    }
-    #}
-##    include servers/*;
-##}
+sudo nano /etc/nginx/snippets/ssl-params.conf
 
 ```
+Inside, we can copy-paste the following settings.
+
+```
+# See https://cipherli.st/ for details on this configuration
+ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+ssl_prefer_server_ciphers on;
+ssl_ciphers "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";
+ssl_ecdh_curve secp384r1; # Requires nginx >= 1.1.0
+ssl_session_cache shared:SSL:10m;
+ssl_session_tickets off; # Requires nginx >= 1.5.9
+ssl_stapling on; # Requires nginx >= 1.3.7
+ssl_stapling_verify on; # Requires nginx => 1.3.7
+resolver 8.8.8.8 8.8.4.4 valid=300s;
+resolver_timeout 5s;
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload";
+add_header X-Frame-Options DENY;
+add_header X-Content-Type-Options nosniff;
+
+# Add our strong Diffie-Hellman group
+ssl_dhparam /etc/ssl/certs/dhparam.pem;
+```
+Check nginx
+```
+sudo nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
+
 
 ## Web site
 create file index.html in HTML folder and add flowing command
