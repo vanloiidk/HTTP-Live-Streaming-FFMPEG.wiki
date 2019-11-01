@@ -1,5 +1,5 @@
 Welcome to the HTTP-Live-Streaming-FFMPEG wiki!
-##log-in to VPS
+##log-in to VPS (live-stream-tutorial-1.mp4)
 ```
 ssh root@(VPS-IP-here)
 #example: ssh root@(192.168.1.113)
@@ -21,7 +21,7 @@ sudo ufw allow https
 # Turn the firewall on
 sudo ufw enable
 ```
-## Create necessary folder
+## Create necessary folder (live-stream-tutorial-1.mp4)
 ```
 mkdir -p /home/$(whoami)/{Tutorials/stream/storage/live,HTML}
 ```
@@ -32,7 +32,7 @@ sudo apt install linuxbrew-wrapper
 brew tap denji/nginx
 brew install nginx-full --with-rtmp-module --with-debug --with-http2
 ```
-## Config nginx on /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf flie:
+## Config nginx on /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf file(live-stream-tutorial-2.mkv):
 ```
 nano /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf
 ```
@@ -86,7 +86,7 @@ http {
 }
 
 ```
-##add server to nginx
+##add server to nginx (live-stream-tutorial-2.mkv)
 ```
 mkdir /home/linuxbrew/.linuxbrew/etc/nginx/servers
 touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
@@ -158,7 +158,7 @@ server {
 }
 
 ```
-## Setting SSL
+## Setting SSL(live-stream-tutorial-2.mkv)
 ```
 sudo apt-get install bc
 
@@ -198,7 +198,7 @@ add_header X-Content-Type-Options nosniff;
 # Add our strong Diffie-Hellman group
 ssl_dhparam /etc/ssl/certs/dhparam.pem;
 ```
-Check nginx
+##Check nginx(live-stream-tutorial-2.mkv)
 ```
 sudo /home/linuxbrew/.linuxbrew/bin/nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
@@ -216,6 +216,9 @@ sudo /home/linuxbrew/.linuxbrew/bin/nginx -s reload
 ```
 sudo /home/linuxbrew/.linuxbrew/bin/nginx -s stop
 ```
+## Test server
+Go to browser and access to https://stream.mygoaltv.top
+You will see "WELCOME TO NGINX"
 ## Live Streaming
 you can use any kind of live streaming which supports rtmp protocol and stream to your ip 
 for example: rtmp://67.205.152.45/live/{your channel}
