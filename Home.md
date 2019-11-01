@@ -195,7 +195,7 @@ ssl_dhparam /etc/ssl/certs/dhparam.pem;
 ```
 Check nginx
 ```
-sudo nginx -t
+sudo /home/linuxbrew/.linnuxbrew/bin/nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
