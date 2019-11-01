@@ -199,21 +199,21 @@ ssl_dhparam /etc/ssl/certs/dhparam.pem;
 ```
 Check nginx
 ```
-sudo /home/linuxbrew/.linnuxbrew/bin/nginx -t
+sudo /home/linuxbrew/.linuxbrew/bin/nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
 ## Start nginx
 ```
-sudo /home/linuxbrew/.linnuxbrew/bin/nginx
+sudo /home/linuxbrew/.linuxbrew/bin/nginx
 ```
 ## Reload nginx
 ```
-sudo /home/linuxbrew/.linnuxbrew/bin/nginx -s reload
+sudo /home/linuxbrew/.linuxbrew/bin/nginx -s reload
 ```
 ## Stop nginx
 ```
-sudo /home/linuxbrew/.linnuxbrew/bin/nginx -s stop
+sudo /home/linuxbrew/.linuxbrew/bin/nginx -s stop
 ```
 ## Live Streaming
 you can use any kind of live streaming which supports rtmp protocol and stream to your ip 
