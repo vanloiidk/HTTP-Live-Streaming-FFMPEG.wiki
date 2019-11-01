@@ -84,6 +84,7 @@ http {
 ```
 ##add server to nginx
 ```
+mkdir /home/linuxbrew/.linuxbrew/etc/nginx/servers
 touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
 
 ```
