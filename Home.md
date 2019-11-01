@@ -198,7 +198,7 @@ add_header X-Content-Type-Options nosniff;
 # Add our strong Diffie-Hellman group
 ssl_dhparam /etc/ssl/certs/dhparam.pem;
 ```
-##Check nginx(live-stream-tutorial-2.mkv)
+## Check nginx(live-stream-tutorial-2.mkv)
 ```
 sudo /home/linuxbrew/.linuxbrew/bin/nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
@@ -217,7 +217,7 @@ sudo /home/linuxbrew/.linuxbrew/bin/nginx -s reload
 sudo /home/linuxbrew/.linuxbrew/bin/nginx -s stop
 ```
 ## Test server
-Go to browser and access to https://stream.mygoaltv.top
+Go to browser and access to https://server.mygoaltv.top
 You will see "WELCOME TO NGINX"
 ## Live Streaming
 you can use any kind of live streaming which supports rtmp protocol and stream to your ip 
@@ -235,7 +235,3 @@ ffmpeg -f alsa -i pulse -f x11grab -s 1366x768 -r 30 -i :0.0+0,0 -vf "movie=/dev
 You may to change the parameter 1366x768 to your desktop resolution and (rtmp://67.205.152.45/live/loi) to your channel which I mentioned before.
 
 You can also use ubuntu pulseaudio to change the input audio from default (microphone) to monitor of buildin audio
-
-## Test server
-Access {your server IP}:{port} by web browser for watching live stream.
-for this tutorial is http://67.205.152.45:3001
