@@ -169,9 +169,8 @@ cd /opt/letsencrypt
 ./certbot-auto certonly --standalone
 
 sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
-
-sudo nano /etc/nginx/snippets/ssl-params.conf
-
+sudo mkdir snippets
+sudo nano /home/linuxbrew/.linuxbrew/etc/nginx/snippets/ssl-params.conf
 ```
 Inside, we can copy-paste the following settings.
 
@@ -200,56 +199,17 @@ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
-
-
-## Web site
-create file index.html in HTML folder and add flowing command
-```
-<!DOCTYPE html>
-<html>
-
-<head>
-    <meta charset="utf-8"/>
-    <title>Video Streaming Demonstration</title>
-</head>
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-
-<body>
-    <div class="container">
-        <div>
-            <h1>Video Streaming Demonstration</h1>
-            <video id="video" controls="True" autoplay="False"></video>
-        </div>
-
-        <hr>
-    </div>
-</body>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script>
-    var video = document.getElementById('video');
-    var host = "67.205.152.45"
-    var port = "3002"
-    var path = "/live/loi/index.m3u8"
-    if (Hls.isSupported()) {
-        var hls = new Hls();
-        hls.loadSource(`http://${host}:${port}${path}`);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, function () {
-            video.play();
-        });
-    } else {
-        console.log("HLS is not supported")
-    }
-</script>
-
-</html>
-
-```
-
 ## Start nginx
 ```
-nginx
+sudo /home/linuxbrew/.linnuxbrew/bin/nginx
+```
+## Reload nginx
+```
+sudo /home/linuxbrew/.linnuxbrew/bin/nginx -s reload
+```
+## Stop nginx
+```
+sudo /home/linuxbrew/.linnuxbrew/bin/nginx -s stop
 ```
 ## Live Streaming
 you can use any kind of live streaming which supports rtmp protocol and stream to your ip 
