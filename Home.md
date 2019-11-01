@@ -169,7 +169,7 @@ cd /opt/letsencrypt
 ./certbot-auto certonly --standalone
 
 sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
-sudo mkdir snippets
+sudo mkdir /home/linuxbrew/.linuxbrew/etc/nginx/snippets
 sudo nano /home/linuxbrew/.linuxbrew/etc/nginx/snippets/ssl-params.conf
 ```
 Inside, we can copy-paste the following settings.
