@@ -33,6 +33,9 @@ brew install nginx-full --with-rtmp-module --with-debug --with-http2
 ```
 ## Config nginx on /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf flie:
 ```
+nano /home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf
+```
+```
 worker_processes  auto;
 events {
     worker_connections  1024;
