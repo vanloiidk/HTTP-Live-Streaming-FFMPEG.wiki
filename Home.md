@@ -27,6 +27,7 @@ mkdir -p /home/$(whoami)/{Tutorials/stream/storage/live,HTML}
 ```
 ## Install Nginx
 ```
+sudo apt update
 sudo apt install linuxbrew-wrapper
 brew tap denji/nginx
 brew install nginx-full --with-rtmp-module --with-debug --with-http2
