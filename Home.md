@@ -89,7 +89,7 @@ http {
 ```
 mkdir /home/linuxbrew/.linuxbrew/etc/nginx/servers
 touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
-nano /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
+sudo nano /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
 ```
 add these lines to file /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
 ```
