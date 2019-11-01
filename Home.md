@@ -78,7 +78,18 @@ http {
     sendfile off;
     tcp_nopush on;
     keepalive_timeout 65;
-    server{
+    include servers/*;
+}
+
+```
+##add server to nginx
+```
+touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
+
+```
+add these lines to file /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
+```
+server{
         listen 443 ssl;
         listen [::]:443 ssl;
         server_name server.mygoaltv.top;
@@ -103,18 +114,7 @@ http {
 
     }
 
-    include servers/*;
-}
-
-```
-##add server to nginx
-```
-touch /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
-
-```
-add these lines to file /home/linuxbrew/.linuxbrew/etc/nginx/servers/servers.conf
-```
-  server {
+server {
         listen 3002;
 
         location /live {
